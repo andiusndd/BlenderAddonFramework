@@ -47,6 +47,10 @@ desktop.ini
 .pytest_cache/
 .coverage
 htmlcov/
+.hypothesis/
+
+# Kiro specs (development only)
+.kiro/
 
 # Environment
 .env

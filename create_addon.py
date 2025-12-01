@@ -47,6 +47,16 @@ def create_addon():
     print("=" * 60)
     print()
     
+    # Run validation first
+    from AUDIT.blender_validator import validate_before_build
+    if not validate_before_build():
+        print("❌ Validation failed! Please fix the issues above before building.")
+        fix_anyway = input("Build anyway? (y/n, default=n): ").strip().lower()
+        if fix_anyway != 'y':
+            print("Build cancelled.")
+            return
+        print("⚠️  Building with validation errors...\n")
+    
     # Read current bl_info
     current_info = read_current_bl_info()
     

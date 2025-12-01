@@ -2,6 +2,47 @@
 
 All notable changes to the Blender Addon Framework.
 
+## [1.2.0] - 2025-12-01
+
+### Added
+- **Topological Sort**: Kahn's algorithm for proper dependency resolution
+  - Features load in correct dependency order
+  - Circular dependency detection with DFS
+  - Missing dependency handling with warnings
+- **Type Hints**: Full type annotations for core modules
+  - FeatureBase with ClassVar and method signatures
+  - ModuleRegistry with generic types
+  - EventBus and Event classes
+  - AddonLogger and log function
+- **Thread Safety**: RLock protection for concurrent access
+  - ModuleRegistry thread-safe operations
+  - EventBus thread-safe subscribe/publish
+  - Backward compatible with single-threaded code
+- **Property-Based Testing**: Hypothesis integration
+  - Tests for topological sort correctness
+  - Tests for cycle detection
+  - Tests for thread safety
+- **Example Features**: Complete working examples
+  - `example_counter`: Demonstrates lifecycle hooks and API
+  - `example_listener`: Demonstrates EventBus and dependencies
+- **Test Infrastructure**: 
+  - `run_tests.py` for running tests outside Blender
+  - `conftest.py` with fixtures
+  - 31 tests (unit + property-based)
+
+### Changed
+- Updated `auto_discovery.py` with proper dependency resolution
+- Improved `module_registry.py` with thread safety
+- Enhanced `event_system.py` with thread safety
+- Better error messages for dependency issues
+
+### Documentation
+- Updated workflows in `.agent/workflows/`
+- Added `run-tests.md` workflow
+- Improved all existing workflows
+
+---
+
 ## [2.0.0] - Future Release (Foundation Ready)
 
 ### Added (v2.0 Foundation)

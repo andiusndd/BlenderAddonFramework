@@ -1,10 +1,10 @@
 bl_info = {
     "name": "Blender Addon Framework",
     "author": "Framework User",
-    "version": (1, 1, 0),
+    "version": (1, 2, 0),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > Framework",
-    "description": "Professional Modular Blender Addon Framework (10/10) - Now with Hot-Reload & Web Dashboard!",
+    "description": "Professional Modular Blender Addon Framework - Thread-safe, Type-hinted, Property-tested",
     "warning": "",
     "doc_url": "",
     "category": "Development",

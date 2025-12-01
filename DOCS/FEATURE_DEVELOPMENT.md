@@ -440,31 +440,56 @@ class MY_TOOL_OT_demo(bpy.types.Operator):
 
 ### 6. Testing
 
-
-Create `modules/my_tool/tests/test_operators.py`:
-
-```python
-import unittest
-from unittest.mock import Mock
-
-class TestMyToolOperators(unittest.TestCase):
-    def test_demo_operator(self):
-        from ..operators import MY_TOOL_OT_demo
-        
-        op = MY_TOOL_OT_demo()
-        context = Mock()
-        
-        result = op.execute(context)
-        self.assertEqual(result, {'FINISHED'})
-
-if __name__ == '__main__':
-    unittest.main()
+**Run all tests (outside Blender)**:
+```bash
+python run_tests.py
 ```
 
-Run tests:
+**Create tests for your feature** in `TESTS/test_my_tool.py`:
+
 ```python
-from SYSTEM.advanced_services.test_framework import TestFramework
-TestFramework.run_tests("my_tool")
+import sys
+from pathlib import Path
+from unittest.mock import MagicMock
+
+# Mock bpy before imports
+if 'bpy' not in sys.modules:
+    sys.modules['bpy'] = MagicMock()
+
+import pytest
+from FEATURE.module_registry import ModuleRegistry
+from SYSTEM.advanced_services.event_system import EventBus
+
+
+class TestMyTool:
+    def setup_method(self):
+        ModuleRegistry.clear()
+        EventBus.clear()
+        
+        from modules.my_tool import Feature
+        Feature._is_enabled = False
+        self.Feature = Feature
+    
+    def test_on_register_enables_feature(self):
+        self.Feature.on_register()
+        assert self.Feature._is_enabled is True
+    
+    def test_api_method_works(self):
+        self.Feature.on_register()
+        result = self.Feature.my_method("test")
+        assert result == "Result: test"
+```
+
+**Property-based testing with Hypothesis**:
+```python
+from hypothesis import given, strategies as st, settings
+
+class TestMyToolProperties:
+    @given(st.text(min_size=1))
+    @settings(max_examples=100)
+    def test_method_handles_any_string(self, text):
+        result = self.Feature.my_method(text)
+        assert text in result
 ```
 
 ---

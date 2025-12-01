@@ -1,4 +1,4 @@
-# Blender Addon Framework v1.1.0
+# Blender Addon Framework v1.2.0
 
 **A professional framework for DEVELOPERS to build production-ready Blender addons.**
 
@@ -7,7 +7,7 @@
 [![Rating](https://img.shields.io/badge/Rating-10%2F10-brightgreen)]()
 [![Blender](https://img.shields.io/badge/Blender-3.6%2B-orange)]()
 [![License](https://img.shields.io/badge/License-MIT-blue)]()
-[![Version](https://img.shields.io/badge/Version-1.1.0-blue)]()
+[![Version](https://img.shields.io/badge/Version-1.2.0-blue)]()
 
 ---
 
@@ -205,8 +205,8 @@ BlenderAddonFramework/
 │   ├── module_registry.py
 │   └── auto_discovery.py
 ├── modules/                 # Layer 5: USER CODE
-│   ├── example_uv_tools/
-│   └── example_materials/
+│   ├── example_counter/     # Example: Basic feature with API
+│   └── example_listener/    # Example: EventBus & dependencies
 ├── CLI/                     # Developer tools
 │   ├── addon_cli.py
 │   └── generators/
@@ -249,16 +249,24 @@ class Feature(FeatureBase):
 
 ## 🧪 Testing
 
-Run all tests:
+Run all tests (outside Blender):
 ```bash
-python -m pytest TESTS/
+python run_tests.py
 ```
 
-Test a specific feature:
-```python
-from SYSTEM.advanced_services.test_framework import TestFramework
-TestFramework.run_tests("my_feature")
+Run with verbose output:
+```bash
+python run_tests.py -v
 ```
+
+Run specific test file:
+```bash
+python run_tests.py TESTS/test_example_features.py
+```
+
+The framework uses:
+- **Unit tests**: Verify specific examples and edge cases
+- **Property-based tests**: Verify universal properties using Hypothesis
 
 ---
 
@@ -315,11 +323,19 @@ Built with ❤️ for the Blender community.
 - CLI tools
 - Comprehensive documentation
 
-### ✅ v1.1 (Released - Current)
+### ✅ v1.1 (Released)
 - ✅ Hot-reload system
 - ✅ Web dashboard
 - ✅ Visual dependency graph
 - ✅ Enhanced testing framework
+
+### ✅ v1.2 (Current)
+- ✅ Topological sort for dependency resolution (Kahn's algorithm)
+- ✅ Circular dependency detection
+- ✅ Type hints for all core modules
+- ✅ Thread-safe EventBus and ModuleRegistry
+- ✅ Property-based testing with Hypothesis
+- ✅ Example features (example_counter, example_listener)
 
 ### 🚧 v2.0 (Foundation Ready)
 - ✅ Multi-addon orchestration (foundation)

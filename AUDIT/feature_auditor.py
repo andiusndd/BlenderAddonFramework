@@ -1,5 +1,7 @@
 from .logger import log
 from .health_check import HealthChecker
+from .blender_validator import BlenderValidator
+from .performance_profiler import PerformanceProfiler, profile
 
 class FeatureAuditor:
     """
@@ -27,6 +29,7 @@ class FeatureAuditor:
         return True
 
     @staticmethod
+    @profile
     def audit_loaded_features(features_map):
         """
         Run comprehensive audit on all loaded features
@@ -36,18 +39,26 @@ class FeatureAuditor:
         issues = []
         
         # 1. Dependency Check
-        deps_ok, dep_issues = HealthChecker.check_dependencies(features_map)
-        issues.extend(dep_issues)
+        with PerformanceProfiler.measure("audit.dependency_check"):
+            deps_ok, dep_issues = HealthChecker.check_dependencies(features_map)
+            issues.extend(dep_issues)
         
         # 2. Circular Dependency Check
-        cycles_ok, cycle_issues = HealthChecker.check_circular_dependencies(features_map)
-        issues.extend(cycle_issues)
+        with PerformanceProfiler.measure("audit.circular_dependency_check"):
+            cycles_ok, cycle_issues = HealthChecker.check_circular_dependencies(features_map)
+            issues.extend(cycle_issues)
         
-        # 3. Code Quality Check (New)
-        quality_ok, quality_issues = FeatureAuditor.audit_code_quality(features_map)
-        issues.extend(quality_issues)
+        # 3. Code Quality Check
+        with PerformanceProfiler.measure("audit.code_quality_check"):
+            quality_ok, quality_issues = FeatureAuditor.audit_code_quality(features_map)
+            issues.extend(quality_issues)
         
-        is_healthy = deps_ok and cycles_ok and quality_ok
+        # 4. Blender API Validation
+        with PerformanceProfiler.measure("audit.blender_validation"):
+            blender_ok, blender_issues = BlenderValidator.validate_all_modules()
+            issues.extend(blender_issues)
+        
+        is_healthy = deps_ok and cycles_ok and quality_ok and blender_ok
         
         if is_healthy:
             log("Audit passed: System is healthy", 'INFO', 'AUDIT')
@@ -55,6 +66,16 @@ class FeatureAuditor:
             log(f"Audit failed: {len(issues)} issues found", 'WARNING', 'AUDIT')
             
         return is_healthy, issues
+    
+    @staticmethod
+    def get_performance_report():
+        """Get performance profiling report."""
+        return PerformanceProfiler.get_report_dict()
+    
+    @staticmethod
+    def print_performance_report():
+        """Print performance profiling report."""
+        PerformanceProfiler.print_report()
 
     @staticmethod
     def audit_code_quality(features_map):
